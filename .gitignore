@@ -4,6 +4,8 @@
 /Build/log/*
 /Build/XDS-x86/
 
+log/*
+
 /Sources/*/.project
 /Sources/*/.settings/
 
