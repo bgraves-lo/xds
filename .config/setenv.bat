@@ -32,8 +32,16 @@ if exist "%MSBUILD_HOME%"  set PATH=%MSBUILD_HOME%\Bin;%PATH%
 
 rem === Setup 'PATH' to Microsoft Visual C++
 set PATH=%MSVC_HOME%\bin;%PATH%
-if exist "%MSVC_HOME%\vcvarsall.bat"                  call "%MSVC_HOME%\vcvarsall.bat"
-if exist "%MSVC_HOME%\Auxiliary\Build\vcvarsall.bat"  call "%MSVC_HOME%\Auxiliary\Build\vcvarsall.bat" x86
+if exist "%MSVC_HOME%\vcvarsall.bat" (
+    call "%MSVC_HOME%\vcvarsall.bat" x86
+) else if exist "%MSVC_HOME%\Auxiliary\Build\vcvarsall.bat" (
+    call "%MSVC_HOME%\Auxiliary\Build\vcvarsall.bat" x86
+)
+
+rem === Setup VCTargetsPath for MSBuild
+if not defined VCTargetsPath (
+    for /d %%i in ("C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\*") do set VCTargetsPath=%%i\
+)
 
 rem === Setup 'PATH' to the Netwide Assembler 
 set PATH=%NASM_HOME%;%PATH%
@@ -43,6 +51,9 @@ if exist "%MINGW%"  set PATH=%MINGW%\bin;%PATH%
 
 rem === Setup 'PATH' to LLVM Compiler Infrastructure 
 if exist "%LLVM_HOME%"  set PATH=%LLVM_HOME%\bin;%PATH%
+
+rem === Setup 'PATH' to Windows SDK
+if exist "%WINDOWS_SDK_BIN%"  set PATH=%WINDOWS_SDK_BIN%;%PATH%
 
 rem === Setup 'PATH' to Instrumental Native XDS-x86 
 set PATH=%XDSDIR%\bin;%PATH%

@@ -16,8 +16,10 @@ To build the XDS development system, you will need:
 
 *   Git
 *   Microsoft Visual Studio Community 2015 or higher
+*   Microsoft Windows SDK 8.1 (required for compatibility with VS 2015)
 *   NASM - the Netwide Assembler
 *   MinGW - Minimalist GNU for Windows
+*   LLVM - the LLVM Compiler Infrastructure (for clang-cl support in clangcl.mkf)
 
 Download the sources:
 
@@ -31,7 +33,28 @@ Go to the 'bin' repository directory and unpack the binary version of the XDS sy
 Create your building environment:
 - Go to the '.config' repository directory, 
 - Rename the '.config\.env-COMPUTERNAME.bsc' according to the name of your workstation,
-- Set path to external tools inside this file.
+- Set paths to external tools inside this file. Example configuration:
+
+    # Instrumental Native XDS-x86 (unzip ..\bin\xds-260-win32.zip)
+    XDSDIR=C:\Users\YourUser\Documents\repos\xds\bin\XDS-x86
+
+    # Microsoft Visual C++ 2015 or later
+    MSVC_HOME=C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC
+
+    # Microsoft Build Engine 2015 or later
+    MSBUILD_HOME=C:\Program Files (x86)\MSBuild\14.0
+
+    # The Netwide Assembler: NASM
+    NASM_HOME=C:\Program Files\NASM
+
+    # MinGW - Minimalist GNU for Windows
+    MINGW=C:\msys64\ucrt64
+
+    # The LLVM Compiler Infrastructure
+    LLVM_HOME=C:\Program Files\LLVM
+
+    # Windows SDK
+    WINDOWS_SDK_BIN=C:\Program Files (x86)\Windows Kits\8.1\bin\x86
 
 Go to the root of repository and build everything using 'xdswork.bat' script:
 
@@ -41,4 +64,4 @@ The XDS development system will be in the 'XDS' directory.
 
 Released under the Apache 2.0 license, see LICENSE.
 
-Copyright © 2019 [Excelsior LLC](https://excelsior.ru)
+Copyright ï¿½ 2019 [Excelsior LLC](https://excelsior.ru)

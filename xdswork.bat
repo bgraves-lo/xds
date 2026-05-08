@@ -2,7 +2,8 @@
 rem Usage: xdswork [Action] [Release]
 
 call "%~dp0\Sources\.scripts\setenv_workplace.bat"
-set XDS_GLOBAL_LOG_DIR=.\log
+rem set XDS_GLOBAL_LOG_DIR=.\log
+set XDS_GLOBAL_LOG_DIR=C:\Users\Brian\Documents\repos\xds\log
 
 pushd %~dp0\Build
 if "%1" == "setup" (
@@ -15,4 +16,3 @@ if "%1" == "setup" (
     call build.bat %1
 )
 popd
-
